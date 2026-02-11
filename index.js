@@ -1,6 +1,5 @@
 const puppeteer = require('puppeteer');
 
-// Dados de exemplo estruturados
 const relatoriosAnuais = {
     "2024": [
         {
@@ -39,7 +38,6 @@ async function gerarRelatorios() {
 
         for (const hosp of hospitais) {
             
-            // Lógica de Processamento: Glosa = Faturado - Recebido - Saldo
             const dadosProcessados = hosp.dados.map(item => {
                 const saldoInformado = item.saldo || 0;
                 const glosaCalculada = item.faturado - item.recebido - saldoInformado;
